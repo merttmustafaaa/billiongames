@@ -53,7 +53,8 @@ for bar in range(int(BIT / O + .01)):
         for q in (1, 3): koy(M, t + q * V, alkis(), .26, -.1)
 for a in CUT[1:]: koy(M, a, tabak(1760), .14)
 for j, n in enumerate((43, 55, 62, 67, 71, 74, 79, 91)): koy(M, BIT + j * .03, mar(hz(n), 2.4) + (piz(hz(n), 2.4) if j < 5 else 0), .24, (j - 3) * .14)
-koy(M, BIT, dum(), .8); koy(M, BIT, bas(hz(43), 1.8), .45); koy(M, BIT, alkis(), .35); koy(M, BIT, isl(hz(91), 1.7), .07); for q, n in ((.75, 74), (1, 76), (1.25, 78)): koy(M, BIT + q, mar(hz(n)), .3, -.1)
+koy(M, BIT, dum(), .8); koy(M, BIT, bas(hz(43), 1.8), .45); koy(M, BIT, alkis(), .35); koy(M, BIT, isl(hz(91), 1.7), .07)
+for q, n in ((.75, 74), (1, 76), (1.25, 78)): koy(M, BIT + q, mar(hz(n)), .3, -.1)
 for j, n in enumerate((55, 67, 71, 74, 79)): koy(M, BIT + 1.5 + j * .02, mar(hz(n), 1.6), .24, (j - 2) * .2)
 koy(M, BIT + 1.5, bas(hz(43), 1.2), .4); koy(M, BIT + 1.5, dum(), .5); koy(M, BIT + 1.5, tabak(2350), .3, .3); koy(M, BIT + 1.75, tabak(3520), .2, -.3)
 od = gur(2 * int(.8 * R)).reshape(2, -1) * np.exp(-np.arange(int(.8 * R)) / R * 8); od = np.stack([bant(q, 350, 5600, 1) for q in od]); od /= np.sqrt((od ** 2).sum(1, keepdims=True)); M += np.stack([fftconvolve(suz(M[k], 200, 'high'), od[k])[:N] for k in (0, 1)]) * .15
