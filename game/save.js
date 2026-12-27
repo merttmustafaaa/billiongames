@@ -1,6 +1,6 @@
 // Kayıt: cihaz (iki kopya), taşınabilir kod ve isteğe bağlı bulut
 import { MACHINES, UPGRADES, fresh } from './eco.js';
-import { FIREBASE } from './cloud-config.js';
+import { FIREBASE } from './cloud-config.js'; import { PATCH } from './lang.js';
 const KEY = 'bir-milyar-tabak-v1', BAK = KEY + '-yedek', PRE = 'TABAK1.';
 const num = (x, d = 0) => typeof x == 'number' && isFinite(x) && x >= 0 ? x : d;
 // dışarıdan gelen her kayıt buradan geçer: yalnız bilinen alanlar, yalnız sayılar
@@ -13,12 +13,25 @@ export function loadLocal() { for (const k of [KEY, BAK]) try { const s = clean(
 let n = 0; export function saveLocal(s, force) { s.at = Date.now(); try { const j = JSON.stringify(s); localStorage.setItem(KEY, j); if (force || n++ % 12 == 0) localStorage.setItem(BAK, j); return true; } catch (e) { return false; } }
 export const persist = () => { try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { } };
 
-// ---- bulut (Firebase). cloud-config.js boşsa hiç yüklenmez ----
-export const cloud = { on: !!FIREBASE, user: null, state: '', last: 0, err: '' }; let F, auth, db;
-export async function startCloud(onUser) { if (!cloud.on) return; F = await import('./firebase.min.js'); const { emu, ...cfg } = FIREBASE, app = F.initializeApp(cfg); auth = F.getAuth(app); db = F.getFirestore(app); if (emu) { F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); F.connectFirestoreEmulator(db, '127.0.0.1', 8080); cloud.test = t => F.signInWithCredential(auth, F.GoogleAuthProvider.credential(t)); } F.onAuthStateChanged(auth, u => { cloud.user = u; onUser(u); }); }
-export const login = () => F.signInWithPopup(auth, new F.GoogleAuthProvider()); // tıklama içinden, beklemeden çağrılmalı
+// oyuncunun elle aldığı 3 kayıt: [{ d: kod, at }]. İki cihaz arasında her yerde yeni olan geçerli, silinen d: '' olarak kalır
+const SLOT = KEY + '-yuva'; export const cleanSlots = l => [0, 1, 2].map(i => { const q = Array.isArray(l) && l[i]; return q && typeof q.d == 'string' && q.d.length < 4000 ? { d: q.d, at: Math.min(Date.now(), num(q.at)) } : { d: '', at: 0 }; });
+export const joinSlots = (a, b) => { a = cleanSlots(a); b = cleanSlots(b); return a.map((q, i) => b[i].at > q.at ? b[i] : q); };
+export function readSlots() { try { const o = JSON.parse(localStorage.getItem(SLOT)); return { l: cleanSlots(o && o.l), last: o && [0, 1, 2].includes(o.last) ? o.last : -1 }; } catch (e) { return { l: cleanSlots(), last: -1 }; } }
+export function writeSlots(l, last) { try { localStorage.setItem(SLOT, JSON.stringify({ l, last })); return true; } catch (e) { return false; } }
+export async function syncSlots(l) { if (!PATCH || !cloud.user) return l; let r; await patch.saves.update('yuvalar', q => { r = joinSlots(l, q?.l); return q && JSON.stringify(cleanSlots(q.l)) == JSON.stringify(r) ? undefined : { v: 1, l: r }; }); return r; }
+
+// ---- bulut: sitede Google girişi (Firebase), patch.gg'de Patch hesabı. cloud-config.js boşsa hiç yüklenmez ----
+export const cloud = { on: false, user: null, state: '', last: 0, err: '' }; let F, auth, db;
+async function startPatch(onUser) { if (!window.patch) return; const take = p => { if (cloud.on && (p?.id || '') == (cloud.user?.uid || '')) return; cloud.on = true; cloud.user = p ? { uid: p.id, email: p.handle ? '@' + p.handle : p.name } : null; onUser(cloud.user); }; take(await patch.getPlayer()); patch.addEventListener('playerchange', () => take(patch.player)); }
+export async function startCloud(onUser) { if (PATCH) return startPatch(onUser); if (!FIREBASE) return; F = await import('./firebase.min.js'); const { emu, ...cfg } = FIREBASE, app = F.initializeApp(cfg); auth = F.getAuth(app); db = F.getFirestore(app); if (emu) { F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); F.connectFirestoreEmulator(db, '127.0.0.1', 8080); cloud.test = t => F.signInWithCredential(auth, F.GoogleAuthProvider.credential(t)); } cloud.on = true; F.onAuthStateChanged(auth, u => { cloud.user = u; onUser(u); }); }
+export const login = () => PATCH ? patch.signIn({ reason: 'save_progress' }) : F.signInWithPopup(auth, new F.GoogleAuthProvider()); // tıklama içinden, beklemeden çağrılmalı
 export const logout = () => F.signOut(auth);
-const ref = () => F.doc(db, 'saves', cloud.user.uid);
-// Buluttaki ileriyse onu döndürür, değilse eldekini yazar. Koleksiyon iki tarafın birleşimidir (cs: koleksiyonun sıfırlandığı an). Tek işlemde olduğu için iki cihaz birbirini ezmez.
-export async function sync(s) { if (!cloud.user) return null; const r = ref(), mine = { ...s }; cloud.state = 'busy'; try { const got = await F.runTransaction(db, async t => { const q = await t.get(r); if (q.exists()) { const o = decode(q.data().d); let more = false; if (o && o.cs == mine.cs) { const u = o.pl.map((n, i) => Math.max(n, mine.pl[i] || 0)); more = u.some((n, i) => n > o.pl[i]); o.pl = u; mine.pl = u; } if (o && ahead(o, mine)) { if (more) t.set(r, { d: encode(o), at: F.serverTimestamp() }); return o; } } t.set(r, { d: encode(mine), at: F.serverTimestamp() }); return null; }); if (!got) s.pl = s.pl.map((n, i) => Math.max(n, mine.pl[i])); cloud.state = 'ok'; cloud.err = ''; cloud.last = Date.now(); return got; } catch (e) { cloud.state = 'err'; cloud.err = String(e.code || e.message || '').replace('firestore/', '').slice(0, 60); console.warn('bulut kaydı', e.code || e.message); return null; } }
-export const wipe = () => F.deleteDoc(ref());
+// o: buluttaki, mine: eldeki. got: buluttaki ilerideyse o. put: yazılacak kayıt. Koleksiyon iki tarafın birleşimidir (cs: koleksiyonun sıfırlandığı an).
+function meet(o, mine) { let more = false; if (o && o.cs == mine.cs) { const u = o.pl.map((n, i) => Math.max(n, mine.pl[i] || 0)); more = u.some((n, i) => n > o.pl[i]); o.pl = u; mine.pl = u; } return o && ahead(o, mine) ? { got: o, put: more ? o : null } : { got: null, put: mine }; }
+// Buluttaki ileriyse onu döndürür, değilse eldekini yazar. Tek işlemde olduğu için iki cihaz birbirini ezmez.
+export async function sync(s) {
+  if (!cloud.user) return null; const mine = { ...s }; cloud.state = 'busy'; let r;
+  try { if (PATCH) await patch.saves.update('kayit', q => { r = meet(decode(q?.d || ''), mine); return r.put ? { v: 1, d: encode(r.put) } : undefined; }); else { const ref = F.doc(db, 'saves', cloud.user.uid); r = await F.runTransaction(db, async t => { const q = await t.get(ref), r = meet(q.exists() ? decode(q.data().d) : null, mine); if (r.put) t.set(ref, { d: encode(r.put), at: F.serverTimestamp() }); return r; }); }
+    if (!r.got) s.pl = s.pl.map((n, i) => Math.max(n, mine.pl[i])); cloud.state = 'ok'; cloud.err = ''; cloud.last = Date.now(); return r.got;
+  } catch (e) { cloud.state = 'err'; cloud.err = String(e.code || e.message || '').replace('firestore/', '').slice(0, 60); console.warn('bulut kaydı', e.code || e.message); return null; }
+}

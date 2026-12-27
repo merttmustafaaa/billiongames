@@ -37,9 +37,9 @@
 <main id="menu" hidden>
   <div id="mnL" role="group" aria-label="Dil / Language"><button data-l="tr" lang="tr">Türkçe</button><button data-l="en" lang="en">English</button></div>
   <div id="mnH"><img id="mnP" alt=""><h1 data-en="One Billion Plates">Bir Milyar Tabak</h1><p id="mnS"></p></div>
-  <div id="mnB"><button id="mnGo"></button><div><button id="mnNews" data-en="What’s new">Yenilikler</button><button id="mnSave" data-en="Saves">Kayıtlar</button></div><small id="mnV"></small></div>
+  <div id="mnB"><button id="mnGo"></button><div><button id="mnSave" data-en="Saves">Kayıtlar</button><button id="mnHow" data-en="How to play">Nasıl oynanır</button><button id="mnNews" data-en="What’s new">Yenilikler</button><button id="mnSet" data-en="Settings">Ayarlar</button></div><button id="mnG" class="goo" hidden></button><small id="mnV"></small></div>
 </main>
-<div id="modal" hidden><div class="card"><h2 id="mT"></h2><div id="mB"></div><div class="btns" id="mA"></div></div></div>
+<div id="modal" hidden><section class="card" role="dialog" aria-modal="true" aria-labelledby="mT"><header><h2 id="mT"></h2><button id="mX" aria-label="Kapat" data-en-label="Close">×</button></header><div id="mB"></div><div class="btns" id="mA"></div></section></div>
 <script>
 if (document.documentElement.lang == 'en') document.querySelectorAll('[data-en],[data-en-label]').forEach(function (e) { var d = e.dataset; if (d.en) e.textContent = d.en; if (d.enLabel) e.setAttribute('aria-label', d.enLabel); });
 </script>

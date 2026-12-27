@@ -15,6 +15,11 @@ Tarayıcıda oynanan 3D bulaşık yıkama ve otomasyon oyunu. Tabağı ovala, pa
 ## Yayın
 Commit sonrası `./deploy.sh`: `game/` klasörünü sürüm damgasıyla `billionplates/billionplates.github.io` deposuna yollar, `tanitim/` içindeki README ve kapağı da ekler. `ESKI=1 ./deploy.sh` eski adresteki yönlendirme sayfasını yeniler.
 
+## patch.gg
+- `./patch.sh K/dist` Patch paketini kurar (`patch/patch.json`, `patch/aciklama.md`), sonra `pch publish K`. Deneme: `test/patch.js` başındaki satır. Orada kayıt Firebase yerine Patch hesabına gider.
+- `test/menu.js` karşılama, menü, kayıtlar ve ayarları dener. `test/nasil.js` Nasıl oynanır görsellerini oyundan çeker.
+- `tanitim/video/`: tanıtım videosunun sahneleri, kare kare çekimi, müziği ve birleştirmesi.
+
 ## Kayıt
 - Oyun cihazda kendiliğinden kaydolur, menüdeki Kayıtlar ekranından kodla başka cihaza taşınır.
 - Bulut kaydı için `game/cloud-config.js` içine Firebase web ayarı yazılır, `firestore.rules` konsola yapıştırılır, Authentication'da Google açılır ve oyunun adresi yetkili alan adlarına eklenir. Dosya `null` iken bulut kapalıdır.

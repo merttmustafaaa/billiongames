@@ -3,7 +3,7 @@
 # OUT=klasör ./deploy.sh  yalnız yerelde kurar.   ESKI=1 ./deploy.sh  eski adrese (bu deponun gh-pages dalı) yönlendirme sayfasını koyar.
 set -e; cd "$(dirname "$0")"; test -z "$(git status --porcelain)" || { echo "önce commit"; exit 1; }
 V=$(git rev-parse --short=8 HEAD); D=$(mktemp -d); git archive HEAD:game | tar x -C "$D"; echo $V > "$D/version.txt"; git archive HEAD:tanitim | tar x -C "$D"
-sed -i -E "s#(from |import\\()'\./([a-z_.-]+\.js)'#\\1'./\\2?v=$V'#g" "$D"/{main,scene,save,eco,sound,plates,news,cat.view,xmas}.js
+sed -i -E "s#(from |import\\()'\./([a-z_.-]+\.js)'#\\1'./\\2?v=$V'#g" "$D"/{main,scene,save,saves,panel,lang,eco,sound,plates,news,cat.view,xmas}.js
 # mekân dosyaları (v0..v3) sürümü data-v'den kendileri ekler
 sed -i -E "s#<html lang=\"tr\"#<html lang=\"tr\" data-v=\"$V\"#; s#(src|href)=\"(main\.js|style\.css)\"#\\1=\"\\2?v=$V\"#" "$D/index.html"
 R=https://github.com/billionplates/billionplates.github.io; B=main

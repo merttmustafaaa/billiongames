@@ -1,7 +1,9 @@
 // Dil: sayfa açılırken index.html içinde seçilir (kayıtlı tercih, ?lang=, cihazın dili, saat dilimi)
+import * as C from './cloud-config.js';
+export const PATCH = !!C.PATCH; // patch.gg sürümü (patch.sh)
 export const EN = document.documentElement.lang == 'en', L = (tr, en) => EN ? en : tr, LOC = EN ? 'en-US' : 'tr-TR', PR = L('₺', '$');
 export const low = s => s.toLocaleLowerCase(EN ? 'en' : 'tr');
-export function setLang(v) { try { localStorage.setItem('bir-milyar-tabak-dil', v); } catch (e) { } location.replace(location.pathname + '?lang=' + v); }
+export function setLang(v) { try { localStorage.setItem('bir-milyar-tabak-dil', v); } catch (e) { } if (PATCH) location.reload(); else location.replace(location.pathname + '?lang=' + v); }
 // Oyunun verisinin İngilizcesi; Türkçesi eco.js ve plates.js içinde
 export const T = {
   mach: { cirak: ['Apprentice', 'Faster than the boss, runs on tea'], dw: ['Dishwasher', 'Spin, foam, done'], tunnel: ['Tunnel line', 'Goes in filthy, comes out shining'], robot: ['Robot arm', 'Taught itself to hold a sponge'], pool: ['Ultrasonic pool', 'Shakes the grime right off'], drone: ['Drone fleet', 'Grabs, washes and stacks from the pile'], plant: ['Plate plant', 'One turn feeds a neighbourhood'] },

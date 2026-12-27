@@ -35,6 +35,11 @@ Oyunu kapatsan da makineler 8 saate kadar yarı hızda çalışır.
 
 ## Güncellemeler
 
+### 1.5 · 27 Aralık 2026: Yeni menü ve kendi kayıtların
+- Menüden Kaydet'e basıp üç ayrı kayıt tutabilirsin
+- Ana menüde nasıl oynanır ve ayarlar
+- Görüntü kalitesi seçimi, bilgisayarda Esc menüsü
+
 ### 1.4 · 24 Aralık 2026: Ana menü ve İngilizce
 - Oyun artık bir ana menüyle açılıyor
 - İngilizce dil seçeneği
