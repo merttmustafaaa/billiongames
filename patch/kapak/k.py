@@ -1,0 +1,16 @@
+# 1.6 kapağı: eski kapağın üstüne oyundan çekilen dev tava ve Dünya tabağı. node shot.js 1000 1000 test/kapak.js && cd patch/kapak && python3 k.py && node k.js
+import math
+def rozet(cx,cy,r,a,b,c):
+    p=' '.join(f'{cx+math.sin(i*math.pi/18)*(r if i%2 else r*.88):.1f},{cy+math.cos(i*math.pi/18)*(r if i%2 else r*.88):.1f}' for i in range(36))
+    return f'<g transform="rotate(-9 {cx} {cy})"><g filter="url(#g)"><polygon points="{p}" fill="#0c2766" stroke="#0c2766" stroke-width="{r*.14}" stroke-linejoin="round"/></g><polygon points="{p}" fill="#ffc72e"/><text x="{cx}" y="{cy-r*.2}" font-size="{r*.44}" fill="#d42a1e">{a}</text><text x="{cx}" y="{cy+r*.2}" font-size="{r*.46}" fill="#0c2766">{b}</text><text x="{cx}" y="{cy+r*.6}" font-size="{r*.46}" fill="#0c2766">{c}</text></g>'
+def dunya(cx,cy,r,a='WORLD',b='MOUNTAIN'):
+    w,h=r*2.5,r*.98; y=cy+r*.5
+    return f'<g filter="url(#g)"><image href="dunya.png" style="clip-path:circle(49.6%)" x="{cx-r}" y="{cy-r}" width="{2*r}" height="{2*r}"/></g><g filter="url(#g)" transform="rotate(-4 {cx} {cy})"><rect x="{cx-w/2}" y="{y}" width="{w}" height="{h}" rx="{r*.24}" fill="#1a3f9e" stroke="#fff" stroke-width="{r*.07}"/><text x="{cx}" y="{y+h*.45}" font-size="{r*.42}" fill="#ffc72e">{a}</text><text x="{cx}" y="{y+h*.87}" font-size="{r*.45}" fill="#fff">{b}</text></g>'
+def tava(cx,cy,r,clip=''): k=r/457; return f'<g {clip}><g filter="url(#p)"><image href="tava.png" x="{cx-824.2*k}" y="{cy-1118.3*k}" width="{2000*k}" height="{2000*k}"/></g></g>'
+def sayfa(im,W,H,ic,cl=''): return f'<!doctype html><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=block"><style>*{{margin:0}}body{{width:{W}px;height:{H}px;background:url({im}) 0 0/100% 100%}}text{{font-family:"Baloo 2";font-weight:800;text-anchor:middle}}</style><svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display:block"><defs>{cl}<filter id="g" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#081434" flood-opacity=".5"/></filter><filter id="p"><feComponentTransfer><feFuncR type="linear" slope="1.12"/><feFuncG type="linear" slope="1.1"/><feFuncB type="linear" slope="1.08"/></feComponentTransfer><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#1c0a02" flood-opacity=".55"/></filter></defs>{ic}</svg>'
+# yazının üst kenarı: tava bunun arkasında kalır (genis.jpg'nin 840,880 köşesinden)
+U=[(-900,35),(0,35),(60,45),(110,70),(145,80),(160,45),(205,22),(250,40),(290,58),(330,80),(370,105),(388,108),(400,82),(430,70),(495,73),(500,62),(513,57),(526,62),(532,73),(560,85),(590,78),(640,78),(690,92),(730,84),(800,90),(850,110),(1800,110)]
+cl='<clipPath id="u"><path d="M0 0H1280V500'+'L'+' '.join(f'{(840+x)/2} {(880+y)/2}' for x,y in reversed(U))+'L0 460Z"/></clipPath>'
+def yildiz(x,y,r): return f'<path d="M{x} {y-r}Q{x} {y} {x+r} {y}Q{x} {y} {x} {y+r}Q{x} {y} {x-r} {y}Q{x} {y} {x} {y-r}Z" fill="#fff"/>'
+open('w.html','w').write(sayfa('genis.jpg',1280,720,tava(657,309,229,'clip-path="url(#u)"')+yildiz(790,190,34)+yildiz(832,330,24)+yildiz(742,430,20)+dunya(150,112,88)+rozet(1138,572,112,'NEW!','GIANT','PAN'),cl))
+open('t.html','w').write(sayfa('uzun.jpg',480,720,tava(241,268,167)+yildiz(338,180,24)+yildiz(366,290,18)+dunya(82,66,54)+rozet(412,428,60,'NEW!','GIANT','PAN')))
