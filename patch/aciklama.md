@@ -4,8 +4,12 @@ One billion dirty plates, one sponge and you. Scrub the first plate by hand, spe
 - Scrub plates clean with the mouse or your finger and get paid for every one
 - Buy apprentices, dishwashers, tunnel lines, robot arms, ultrasonic pools, drones and a plate plant
 - Catch the golden plate for plate rain, foam parties, golden hands and market sales
+- Scrub three burnt layers off the giant pan before time runs out
 - Finish wedding orders against the clock
-- Discover 28 plate designs hidden under the grime and hang them on your walls
+- Do three new tasks every day and keep your streak for bigger gifts
+- Wash down the world mountain together: every player's plates count, and everyone gets a gift when it's gone
+- Climb the weekly list of top washers
+- Discover 30 plate designs hidden under the grime and hang them on your walls
 - Flatten the mountain, then move to a Bosphorus diner, a palace kitchen and a space station
 - Pet the cat
 

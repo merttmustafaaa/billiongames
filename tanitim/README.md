@@ -27,13 +27,20 @@ Oyunu kapatsan da makineler 8 saate kadar yarı hızda çalışır.
 
 ## Neler var?
 
-- **28 tabak deseni.** Kirin altından çıkar: sıradan, nadir, efsane. Bulduklarını salonun duvarına asarsın.
+- **29 tabak deseni.** Kirin altından çıkar: sıradan, nadir, efsane. Bulduklarını salonun duvarına asarsın.
 - **Sürpriz olaylar.** Köpük partisi, tabak yağmuru, altın eller, pazar indirimi, düğün siparişi.
+- **Dev tava.** Üç kat yanığı süre bitmeden sök, büyük ödülü al.
+- **Günün görevleri.** Her gün üç yeni görev. Üst üste geldikçe hediye büyür.
 - **Bir kedi.** Gezer, uyur, tezgâha çıkar. Seversen bahşiş getirir.
 - **Türkçe ve İngilizce.** Oyun cihazının diline göre açılır, menüden değiştirebilirsin.
 - **Kaldığın yerden devam.** Oyun kendiliğinden kaydeder. Google ile girersen kaydın her cihazda seninle gelir.
 
 ## Güncellemeler
+
+### 1.6 · 28 Aralık 2026: Dev tava ve günün görevleri
+- Dev tava: üç kat yanığı 45 saniyede sök, büyük ödülü al
+- Her gün üç yeni görev, üst üste geldikçe büyüyen hediye ve yedinci günün özel tabağı
+- İlk altın tabaktan bulaşık makinesi hediye
 
 ### 1.5 · 27 Aralık 2026: Yeni menü ve kendi kayıtların
 - Menüden Kaydet'e basıp üç ayrı kayıt tutabilirsin

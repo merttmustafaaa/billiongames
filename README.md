@@ -16,7 +16,8 @@ Tarayıcıda oynanan 3D bulaşık yıkama ve otomasyon oyunu. Tabağı ovala, pa
 Commit sonrası `./deploy.sh`: `game/` klasörünü sürüm damgasıyla `billionplates/billionplates.github.io` deposuna yollar, `tanitim/` içindeki README ve kapağı da ekler. `ESKI=1 ./deploy.sh` eski adresteki yönlendirme sayfasını yeniler.
 
 ## patch.gg
-- `./patch.sh K/dist` Patch paketini kurar (`patch/patch.json`, `patch/aciklama.md`), sonra `pch publish K`. Deneme: `test/patch.js` başındaki satır. Orada kayıt Firebase yerine Patch hesabına gider.
+- `./patch.sh K/dist` Patch paketini kurar (`patch/patch.json`, `patch/aciklama.md`), sonra `pch publish K`. Deneme: `test/patch.js` başındaki satır, dünya dağı için `test/dunya.js`. `patch/server/room.js` dünya dağının sayacıdır (Patch sunucusunda çalışır, sitede bu özellik kapalıdır). Orada kayıt Firebase yerine Patch hesabına gider.
+- `test/gunluk.js` hızlı başlangıcı, dev tavayı ve günün görevlerini dener.
 - `test/menu.js` karşılama, menü, kayıtlar ve ayarları dener. `test/nasil.js` Nasıl oynanır görsellerini oyundan çeker.
 - `tanitim/video/`: tanıtım videosunun sahneleri, kare kare çekimi, müziği ve birleştirmesi.
 
