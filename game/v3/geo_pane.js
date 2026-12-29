@@ -1,2 +1,2 @@
-// Blender ile üretildi: blender/venues.py
+// Blender ile üretildi: blender/kutuphane.py
 export default {};
