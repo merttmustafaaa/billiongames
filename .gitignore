@@ -3,3 +3,5 @@ __pycache__
 *.blend
 shots
 *-debug.log
+
+_b*.py

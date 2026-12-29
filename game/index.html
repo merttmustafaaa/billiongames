@@ -9,13 +9,13 @@
 </script>
 <meta name="claude:search" content="Bir Milyar Kitap: tarayıcıda oynanan 3D kütüphane ve otomasyon oyunu. Kitabın tozunu al, rafına diz, çırak, robot kol ve drone alıp kütüphaneyi büyüt, kitap dağını bitir. Idle, incremental, clicker game, library.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#173f8a">
+<meta name="theme-color" content="#1c4a38">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Milyar Kitap">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Nunito:wght@600..900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,6 +24,7 @@
 <div id="top">
   <div id="cnt"><strong id="left">1.000.000.000</strong><span id="leftL" data-en="books left to shelve">dizilecek kitap kaldı</span><div id="prog"><i></i></div></div>
   <div id="wal"><b id="money"></b><span id="rate"></span></div>
+  <div><span id="an" hidden></span></div>
   <div id="boost" hidden><div><b id="evN"></b><span id="evT"></span></div><i><u id="evP"></u></i></div>
 </div>
 <div id="side"><button id="bView" aria-label="Salona bak" data-en-label="Look at the hall"></button><button id="bSnd" aria-label="Ses ayarı" data-en-label="Sound" aria-expanded="false"></button><button id="bMenu" aria-label="Menü" data-en-label="Menu"></button><button id="bRaf" aria-label="Kitap koleksiyonu" data-en-label="Book collection"><i id="rafN"></i></button></div>
@@ -38,7 +39,8 @@
 <main id="menu" hidden>
   <div id="mnL" role="group" aria-label="Dil / Language"><button data-l="tr" lang="tr">Türkçe</button><button data-l="en" lang="en">English</button></div>
   <div id="mnH"><img id="mnP" alt=""><h1 data-en="One Billion Books">Bir Milyar Kitap</h1><p id="mnS"></p><button id="mnW" hidden><span><b id="mnWa"></b><em id="mnWk"></em></span><i><u id="mnWp"></u></i></button></div>
-  <div id="mnB"><button id="mnGo"></button><div><button id="mnSave" data-en="Saves">Kayıtlar</button><button id="mnHow" data-en="How to play">Nasıl oynanır</button><button id="mnNews" data-en="What’s new">Yenilikler</button><button id="mnSet" data-en="Settings">Ayarlar</button></div><button id="mnG" class="goo" hidden></button><small id="mnV"></small></div>
+  <div id="mnB"><button id="mnGo"></button><div><button id="mnSave" data-en="Saves">Kayıtlar</button><button id="mnHow" data-en="How to play">Nasıl oynanır</button><button id="mnNews" data-en="What’s new">Yenilikler</button><button id="mnSet" data-en="Settings">Ayarlar</button></div><button id="mnG" class="goo" hidden></button></div>
+  <small id="mnV"></small>
 </main>
 <div id="modal" hidden><section class="card" role="dialog" aria-modal="true" aria-labelledby="mT"><header><h2 id="mT"></h2><button id="mX" aria-label="Kapat" data-en-label="Close">×</button></header><div id="mB"></div><div class="btns" id="mA"></div></section></div>
 <script>
