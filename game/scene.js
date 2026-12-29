@@ -26,7 +26,7 @@ const DISHES = [[['#a29a90', '#746c64', '#d2ccc4', '#fff', 'ag'], ['#958d82', '#
   [['#a8906a', '#7a6242', '#d2ba8c', '#ffe2a0', 'mum'], ['#9f8c70', '#6f5c44', '#c9b592', '#ffe2a0', 'ag'], ['#b39a70', '#86704c', '#dcc598', '#ffe2a0', 'mum']], [['#9aa3b4', '#6d7688', '#c8d0de', '#aef0ff', 'isilti'], ['#a3a0b8', '#75718c', '#d0cde0', '#ffc8f4', 'isilti'], ['#98a8ac', '#6a7a80', '#c6d4d6', '#c8ffe8', 'isilti']]];
 // Mekân ayarları: güneş, çevre ışığı, ışık huzmesi, toz zerresi, cam rengi
 const VEN = [ // ask: asılı kapaklar [x, y, dikey ara, yatay ara, ilk z]; sh: ışık huzmesi [x, üst, alt, kaç gözde bir, yarı en]
-  { sun: [0xffdcae, 1.5], env: 1, shaft: [.8, .66, .42], dust: [1, .88, .62], bg: 0x4a3a26, ask: [11.05, 5.18, 0, 1.3, -5.4], sh: [12.9, 9, 5.6, 2] },
+  { gain: 1.22, sun: [0xffdcae, 1.6], env: 1.15, shaft: [.8, .66, .42], dust: [1, .88, .62], bg: 0x4a3a26, ask: [11.05, 5.18, 0, 1.3, -5.4], sh: [12.9, 9, 5.6, 2] },
   { sun: [0xfff0d8, 1.7], env: 1, shaft: [.5, .5, .46], dust: [1, 1, .95], bg: 0xbfe0ee, ask: [12.25, 6.7, 1.42, 0, -8.85], sh: [13, 7.6, 1.6, 2, 2.6] },
   { sun: [0xffe0b8, 1.9], env: 1.3, shaft: [.6, .4, .22], dust: [1, .75, .4], bg: 0x3a2418, pane: [2.3, 2.3, 2.3], tint: true, ask: [11.55, 5.9, 1.42, 0, -8.85], sh: [12.4, 7, 5, 1, .9] },
   { sun: [0xf6eeff, 1.5], env: 1.05, shaft: [.3, .3, .5], dust: [.8, .85, 1], bg: 0x05070f, ask: [12.3, 5, 1.4, 0, -8.85], sh: [12.8, 5.3, 2.6, 1, 2.4] }];
