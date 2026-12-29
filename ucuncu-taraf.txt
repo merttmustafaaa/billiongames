@@ -1,7 +1,7 @@
-One Billion Plates / Bir Milyar Tabak: third-party notices
+One Billion Books / Bir Milyar Kitap: third-party notices
 
-Font
-  Baloo 2, SIL Open Font License 1.1, loaded from Google Fonts.
+Fonts
+  Fraunces and Nunito, SIL Open Font License 1.1, loaded from Google Fonts.
 
 three.js
   The MIT License

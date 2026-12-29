@@ -1,0 +1,10 @@
+// Kayıtlar: cihazda kendiliğinden, Patch hesabıyla girilince bütün cihazlarda, bir de elle alınan 3 kayıt yeri
+import { PATCH } from '../lang.js'; import { temiz, ileri } from './veri.js';
+const YK = 'bir-milyar-kitap-gez-yuva'; export const hesap = { var: false, user: null, hal: '', son: 0 };
+export async function basla(degisti) { if (!PATCH || !window.patch) return; const al = p => { hesap.var = true; if ((p?.id || '') == (hesap.user?.id || '')) return; hesap.user = p; degisti(p); }; al(await patch.getPlayer()); patch.addEventListener('playerchange', () => al(patch.player)); }
+export const gir = () => patch.signIn({ reason: 'save_progress' }); // tıklama içinden çağrılır
+// hesaptaki ilerideyse onu döndürür, değilse eldekini yazar; tek işlemde olduğu için iki cihaz birbirini ezmez
+export async function esitle(s) { if (!hesap.user) return null; hesap.hal = 'mesgul'; const ben = temiz(s); let g = null; try { await patch.saves.update('kayit', q => { const o = temiz(q?.s); g = o && ileri(o, ben) ? o : null; return !o || ileri(ben, o) || (!g && (o.m != ben.m || o.b != ben.b)) ? { v: 1, s: ben } : undefined; }); hesap.hal = 'tamam'; hesap.son = Date.now(); return g; } catch (e) { hesap.hal = 'hata'; console.warn('hesap kaydı', e.code || e.message); return null; } }
+const yt = l => [0, 1, 2].map(i => { const q = Array.isArray(l) && l[i], s = q && temiz(q.s); return { at: Math.min(Date.now(), Math.max(0, +q?.at || 0)), s: s || null }; });
+export const yuvalar = () => { try { return yt(JSON.parse(localStorage.getItem(YK))); } catch (e) { return yt(); } };
+export async function yuvaYaz(i, s) { const l = yuvalar(); if (i >= 0) l[i] = { at: Date.now(), s: s && temiz(s) }; let r = l; if (hesap.user) try { await patch.saves.update('yuvalar', q => { const b = yt(q?.l); r = l.map((a, i) => b[i].at > a.at ? b[i] : a); return JSON.stringify(b) == JSON.stringify(r) ? undefined : { v: 1, l: r }; }); } catch (e) { console.warn('yuvalar', e.code || e.message); } try { localStorage.setItem(YK, JSON.stringify(r)); } catch (e) { } return r; }
