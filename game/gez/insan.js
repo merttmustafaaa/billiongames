@@ -39,7 +39,7 @@ const dik = (x, d) => { const k = dt3(x, d); return nrm([x[0] - d[0] * k, x[1] -
 // iki kemikli çözüm: kök r, hedef t, kutup yönü e (eklemin baktığı yer) -> [orta, uç]
 const coz = (r, t, a, b, e) => { let d = sub(t, r), l = len(d); const m = (a + b) * .999; if (l > m) { d = d.map(v => v * m / l); l = m; } l = Math.max(l, Math.abs(a - b) + .01); const u = nrm(d), c = clamp((a * a + l * l - b * b) / (2 * a * l), -1, 1), s = Math.sqrt(1 - c * c), k = dt3(e, u), n = nrm([e[0] - u[0] * k, e[1] - u[1] * k, e[2] - u[2] * k]); return [[r[0] + (u[0] * c + n[0] * s) * a, r[1] + (u[1] * c + n[1] * s) * a, r[2] + (u[2] * c + n[2] * s) * a], [r[0] + u[0] * l, r[1] + u[1] * l, r[2] + u[2] * l], n]; };
 const N3 = () => new Float64Array(12);
-export async function insanYukle() { const [m, b] = await Promise.all([fetch(yol('gez/insan.json')).then(r => r.json()), fetch(yol('gez/insan.bin')).then(r => r.arrayBuffer())]); return { m, b }; }
+export async function insanYukle() { const { M, B } = await import('./insan-veri.js'); return { m: M, b: Uint8Array.from(atob(B), c => c.charCodeAt(0)).buffer }; }
 export class Crowd {
   constructor(w, max, { m, b }) {
     this.w = w; this.J = m.J; this.HN = m.HN; this.cam = { x: 0, z: 0 }; this.b = {}; this.cl = {}; 
