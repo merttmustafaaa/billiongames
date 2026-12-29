@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Bir Milyar Kitap</title>
+<script>
+// Dil: ?lang= ya da kayıtlı tercih; yoksa cihazın dili Türkçeyse ya da saati Türkiye'ye ayarlıysa Türkçe, değilse İngilizce
+(function () { var h = document.documentElement, q = /[?&]lang=(tr|en)/.exec(location.search), l = q && q[1]; try { l = l || localStorage.getItem('bir-milyar-kitap-dil'); } catch (e) { } if (l != 'tr' && l != 'en') { l = 'en'; try { if (/^tr/i.test(navigator.language) || /Istanbul|Turkey/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) l = 'tr'; } catch (e) { l = 'tr'; } } h.lang = l; if (l == 'en') document.title = 'One Billion Books'; })();
+</script>
+<meta name="claude:search" content="Bir Milyar Kitap: tarayıcıda oynanan 3D kütüphane ve otomasyon oyunu. Karanlık kütüphanede yürü, dağdan kitap al, rengine göre rafına diz, okurları ağırla. WASD, 3D library walking and sorting game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1c4a38">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Milyar Kitap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Nunito:wght@600..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gez/stil.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><div class="pl"></div><h1 data-en="One Billion Books">Bir Milyar Kitap</h1><p id="loadT" data-en="Stacking the books…">Kitaplar yığılıyor…</p></div>
+<div id="hud"><div id="wal"><b id="money"></b></div><div id="bol"></div></div>
+<div id="gor" hidden></div><div id="btn"><button id="bUp" aria-label="Yükseltmeler" data-en-label="Upgrades"><span data-en="Upgrade">Yükselt</span><kbd>E</kbd><i id="upN" hidden></i></button><button id="bMenu" aria-label="Menü" data-en-label="Menu"></button></div>
+<div id="kuc"></div><div id="hal" hidden></div><div id="duy" role="status" hidden></div><div id="tip"></div><div id="fx"></div><div id="joy" hidden><i></i></div>
+<main id="menu" hidden>
+  <div id="mnL" role="group" aria-label="Dil / Language"><button data-l="tr" lang="tr">Türkçe</button><button data-l="en" lang="en">English</button></div>
+  <div id="mnH"><h1 data-en="One Billion Books">Bir Milyar Kitap</h1><p id="mnS"></p></div>
+  <div id="mnB"><button id="mnGo"></button><div><button id="mnHow" data-en="How to play">Nasıl oynanır</button><button id="mnSet" data-en="Settings">Ayarlar</button></div></div>
+  <small id="mnV"></small>
+</main>
+<div id="modal" hidden><section class="card" role="dialog" aria-modal="true" aria-labelledby="mT"><header><h2 id="mT"></h2><button id="mX" aria-label="Kapat" data-en-label="Close">×</button></header><div id="mB"></div><div class="btns" id="mA"></div></section></div>
+<script>
+if (document.documentElement.lang == 'en') document.querySelectorAll('[data-en],[data-en-label]').forEach(function (e) { var d = e.dataset; if (d.en) e.textContent = d.en; if (d.enLabel) e.setAttribute('aria-label', d.enLabel); });
+</script>
+<script type="module" src="gez/main.js"></script>
+</body>
+</html>
