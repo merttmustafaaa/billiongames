@@ -11,6 +11,7 @@ export class Ses {
   var_(v = 1) { this.nota(hz(36 + PENTA[Math.random() * 5 | 0]), .03 * v, 1.2, 'sine', null, 0, 1); }
   dus() { this.nota(hz(7 + PENTA[Math.random() * 5 | 0]), .035, .5); }
   dolu() { this.nota(hz(7), .1, .2, 'triangle'); this.nota(hz(5), .1, .25, 'triangle', null, .09); }
+  ayak(i) { const c = this.c; if (!c || c.state != 'running') return; if (!this.gur) { const n = c.sampleRate * .12 | 0, b = this.gur = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let j = 0; j < n; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / n) ** 3; } const o = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); o.buffer = this.gur; o.playbackRate.value = .8 + Math.random() * .3; f.type = 'bandpass'; f.frequency.value = i ? 820 : 640; f.Q.value = .8; g.gain.value = .085; o.connect(f); f.connect(g); g.connect(this.sg); o.start(); }
   satin() { [0, 7, 12].forEach((n, i) => this.nota(hz(12 + n), .12, .5, 'triangle', null, i * .06)); }
   pat() { this.nota(90, .25, .18, 'triangle'); this.nota(hz(19), .06, .4, 'sine', null, .05); }
   gum() { this.nota(55, .5, .5, 'sine', null, 0, .6); this.nota(41, .4, .6, 'triangle'); }

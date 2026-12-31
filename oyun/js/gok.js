@@ -6,13 +6,13 @@ const UZ = 400, der = Math.PI / 180;
 export const yon = (a, e) => new T.Vector3(-Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e));
 // hayvanların yıldızdan bedeni: kenarları parlar, içinde minik yıldızlar kırpışır
 export const ruh = (o = {}) => new T.ShaderMaterial({
-  uniforms: { t: U.t, al: { value: 1 }, fz: { value: 0 }, gz: { value: 0 }, pr: { value: new T.Vector4(...(o.pr || [.3, -.3, .4, 1])) }, km: { value: new T.Color(...lin(o.renk || 0x8fd0ff)) }, bk: { value: o.bk || 20 }, dol: { value: o.dol ?? .3 } }, transparent: true, depthWrite: !!o.yaz, blending: o.yaz ? T.NormalBlending : T.AdditiveBlending, glslVersion: T.GLSL3,
+  uniforms: { t: U.t, al: { value: 1 }, fz: { value: 0 }, gz: { value: 0 }, hz: { value: 0 }, dn: { value: 0 }, fa: { value: o.fa ?? 2.6 }, pr: { value: new T.Vector4(...(o.pr || [.3, -.3, .4, 1])) }, km: { value: new T.Color(...lin(o.renk || 0x8fd0ff)) }, bk: { value: o.bk || 20 }, dol: { value: o.dol ?? .3 } }, transparent: true, depthWrite: !!o.yaz, blending: o.yaz ? T.NormalBlending : T.AdditiveBlending, glslVersion: T.GLSL3,
   // pr: x bacak üst sınırı, y kuyruk başı, z kanat başı, w genlik
-  vertexShader: `out vec3 vN,vW,vL;uniform float t,fz,gz;uniform vec4 pr;void main(){vec3 p=position;
-float b=max(pr.x-p.y,0.);p.x+=sin(fz+(p.z>0.?0.:3.14159)+(p.x>0.?0.:2.6))*b*.55*gz;
+  vertexShader: `out vec3 vN,vW,vL;uniform float t,fz,gz,hz,dn,fa;uniform vec4 pr;void main(){vec3 p=position;
+float b=max(pr.x-p.y,0.);float ph=fz+(p.z>0.?0.:3.14159)+(p.x>0.?0.:fa);p.x+=sin(ph)*b*.6*gz+sign(p.x)*hz*b*1.25;p.y+=max(cos(ph),0.)*b*.34*gz+sin(fz*2.-.6)*.035*gz*smoothstep(.35,1.,position.x)*step(0.,pr.x);p.x-=max(position.y-.78,0.)*hz*.55*step(pr.x,.31)*step(0.,pr.x);
 float k=max(pr.y-p.x,0.);p.z+=sin(t*2.2+k*1.6)*k*.28*pr.w;
 float w=max(abs(p.z)-pr.z,0.);p.y+=sin(fz-w*1.1)*w*.55*gz*pr.w;
-vL=position;vec4 q=modelMatrix*vec4(p,1.);vW=q.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*q;}`,
+p.z-=dn*position.x*position.x*.3;vL=position;vec4 q=modelMatrix*vec4(p,1.);vW=q.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*q;}`,
   fragmentShader: `precision highp float;in vec3 vN,vW,vL;out vec4 o;uniform float t,al,bk,dol;uniform vec3 km;float hs(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.54);}
 void main(){vec3 v=normalize(cameraPosition-vW);float f=pow(1.-abs(dot(normalize(vN),v)),1.8);vec3 q=vL*bk,c=floor(q);float h=hs(c);vec3 j=fract(q)-.5-(vec3(hs(c+1.),hs(c+2.),hs(c+3.))-.5)*.5;
 float s=step(.8,h)*smoothstep(.28,.02,length(j))*(.55+.45*sin(t*3.+h*90.));vec3 k=km*(dol*${o.yaz ? '(.75+.55*normalize(vN).y)' : '1.'}+f*1.35)+vec3(1.,.93,.75)*s*${o.yaz ? '2.6' : '1.5'};k=1.-exp(-k*1.5);${o.yaz ? 'o=vec4(pow(k,vec3(.4545)),al*clamp(dol*1.5+.35+f+s,0.,1.));' : 'o=vec4(pow(k,vec3(.4545))*al,1.);'}}`

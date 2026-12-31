@@ -49,10 +49,13 @@ b,h1,h2,h3{font-family:Baslik,Yazi,sans-serif}
 #at.dolu{animation:nabiz 1s infinite}
 #at.atar{scale:.92}
 @keyframes nabiz{50%{scale:1.07}}
-#cubuk{position:fixed;width:116px;height:116px;border-radius:50%;border:2px solid #b9c4f066;background:#101a4055;transform:translate(-50%,-50%);display:none}
-#cubuk i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#fff3d6cc}
-.tel #at{left:auto;right:4px;bottom:10px;transform:none}
-.tel #ipucu{bottom:150px}
+#cubuk{position:absolute;left:50%;bottom:-6px;width:172px;height:172px;margin-left:-86px;border-radius:50%;border:2px solid #b9c4f044;background:#101a4038;display:none;transition:.2s}
+.tel #cubuk{display:block}
+.surer #cubuk{border-color:#ffcf45aa;background:#101a4066}
+.tel #at{bottom:31px;transform:translate(calc(-50% + var(--x,0px)),var(--y,0px))}
+.tel #at.dolu:not(.atar){animation:nabiz 1s infinite}
+.surer #at{animation:none!important}
+.tel #ipucu{bottom:178px}
 #afis{position:fixed;left:0;right:0;bottom:5%;text-align:center;pointer-events:none;opacity:0;transform:translateY(14px);transition:.6s;padding:0 20px;text-shadow:0 2px 14px #0a1030}
 #afis.a{opacity:1;transform:none}
 #afis h2{font-size:clamp(32px,4.6vw,50px);font-weight:800;line-height:1.05}
@@ -100,5 +103,5 @@ input[type=range]{width:100%;height:44px;accent-color:#4b3fa8;touch-action:pan-x
 #yuk.g{opacity:0;pointer-events:none}
 @media(max-width:700px){#para b{font-size:24px}#para svg{width:25px;height:25px}#para small{font-size:12px}#menu{align-items:flex-end;background:linear-gradient(0deg,#0a1030e6 20%,#0a103000 80%)}#alt{margin:12px 0 18px}#panel{align-items:flex-end;padding-left:10px;padding-right:10px}#gelY{display:none}#gel{padding:0 12px}#afis{bottom:22%}}
 @media(max-width:700px) and (orientation:portrait){#tak{top:70px}}
-@media(max-height:480px){#ad{font-size:46px}#alt{margin:8px 0 12px;font-size:15px}.tus.ana{min-height:48px}.tus{min-height:44px}#dil{margin-top:6px}#mdg{flex-direction:row;flex-wrap:wrap}#at{width:88px;height:88px}#ipucu{bottom:94px}.tel #ipucu{bottom:20px}#tks{height:42px;width:70px}}
+@media(max-height:480px){#ad{font-size:46px}#alt{margin:8px 0 12px;font-size:15px}.tus.ana{min-height:48px}.tus{min-height:44px}#dil{margin-top:6px}#mdg{flex-direction:row;flex-wrap:wrap}#at{width:88px;height:88px}#ipucu{bottom:94px}.tel #cubuk{width:140px;height:140px;margin-left:-70px}.tel #at{bottom:20px}.tel #ipucu{left:0;bottom:8px;transform:none;max-width:30vw;text-align:left;font-size:17px}#tks{height:42px;width:70px}}
 @media(prefers-reduced-motion:reduce){#at.dolu{animation:none}}
