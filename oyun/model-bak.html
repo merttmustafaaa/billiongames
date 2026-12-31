@@ -1,0 +1,10 @@
+<!DOCTYPE html><body style="margin:0;background:#334"><script type="module">
+import * as T from './js/three.min.js'; import { geo } from './js/model.js';
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }), W = 1500, H = 1000; r.setSize(W, H); document.body.append(r.domElement); r.setScissorTest(true); r.setClearColor(0x3a4468);
+const mt = new T.ShaderMaterial({ vertexShader: 'attribute vec4 renk;varying vec4 c;varying vec3 n;void main(){c=renk;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec4 c;varying vec3 n;void main(){vec3 q=normalize(n);float l=max(dot(q,normalize(vec3(.5,.8,.6))),0.)*.8+.35+.2*q.y;gl_FragColor=vec4(pow(c.rgb*l*c.a*1.2,vec3(1./2.2)),1.);}' });
+const me = a => new T.Mesh(geo(a), mt), grup = (...m) => { const g = new T.Group(); g.add(...m); return g; }; const kol = s => { const k = me('kol'); k.position.set(.17 * s, .56, 0); k.rotation.z = .45 * s; return k; }, bot = s => { const k = me('bot'); k.position.x = .09 * s; return k; }, kk = me('kavkap'); kk.position.set(0, .5, -.3);
+const bek = () => grup(me('govde'), me('bas'), me('sapka'), kol(1), kol(-1), bot(1), bot(-1), me('aski'));
+const L = [[bek(), .5], [bek(), 3.6], [bek(), 1.6], ...['tavsan', 'tilki', 'kugu', 'ayi', 'balina', 'agac0', 'agac1', 'agac2', 'cam', 'tas', 'cit', 'iskele', 'nilufer'].map(a => [me(a), .5]), [grup(me('mantar'), me('mantarsap')), .4], [grup(me('gozlem'), me('pencere')), .5], [grup(me('gozlem'), me('pencere')), -.6]];
+L.forEach(([o, a], i) => { const s = new T.Scene(); s.add(o); const b = new T.Box3().setFromObject(o), c = b.getCenter(new T.Vector3()), R = b.getSize(new T.Vector3()).length() / 2, k = new T.PerspectiveCamera(28, 1, .01, 200), d = R / Math.sin(.244) * .92; k.position.set(c.x + Math.sin(a) * d, c.y + d * .25, c.z + Math.cos(a) * d); k.lookAt(c); const w = W / 6 | 0, x = i % 6 * w, y = H - w * ((i / 6 | 0) + 1); r.setViewport(x, y, w, w); r.setScissor(x, y, w, w); r.render(s, k); });
+window.HAZIR = 1;
+</script>

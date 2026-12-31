@@ -1,0 +1,4 @@
+shots/
+model/ara.pkl
+__pycache__/
+node_modules/

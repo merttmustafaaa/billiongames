@@ -1,0 +1,20 @@
+// Sesler dosyasız: hepsi burada çalınır. Müzik kutusu + yumuşak akorlar.
+const PENTA = [0, 3, 5, 7, 10], hz = n => 220 * 2 ** (n / 12), AKOR = [[0, 7, 12, 15, 22], [-4, 3, 8, 15, 19], [-9, 3, 7, 12, 19], [-2, 5, 10, 14, 17]];
+export class Ses {
+  constructor() { this.sv = .8; this.mv = .6; this.sira = 0; }
+  ac() { if (this.c) { if (this.c.state == 'suspended') this.c.resume().catch(() => { }); return; } try { const c = this.c = new (window.AudioContext || window.webkitAudioContext)(), an = this.an = c.createDynamicsCompressor(); an.connect(c.destination); this.sg = c.createGain(); this.mg = c.createGain(); this.sg.connect(an); this.mg.connect(an); const n = c.sampleRate * 2.6 | 0, b = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2.8; } const cv = c.createConvolver(); cv.buffer = b; const w = this.yk = c.createGain(); w.gain.value = .5; w.connect(cv); cv.connect(an); this.ayar(); this.sonraki = c.currentTime + .3; this.no = 0; } catch (e) { this.c = null; } }
+  ayar() { if (!this.c) return; this.sg.gain.value = this.sv * .8; this.mg.gain.value = this.mv * .55; }
+  sus(v) { if (this.c) v ? this.c.suspend() : this.c.resume(); }
+  nota(f, v = .2, u = .9, tip = 'sine', cik, z = 0, yk = .5) { const c = this.c; if (!c || c.state != 'running') return; const t = c.currentTime + z, g = c.createGain(), o = c.createOscillator(); o.type = tip; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0004, t + u); o.connect(g); if (tip == 'sine') { const p = c.createOscillator(), q = c.createGain(); p.frequency.value = f * 3.01; q.gain.setValueAtTime(v * .22, t); q.gain.exponentialRampToValueAtTime(.0004, t + u * .35); p.connect(q); q.connect(cik || this.sg); p.start(t); p.stop(t + u); } g.connect(cik || this.sg); if (yk) { const y = c.createGain(); y.gain.value = yk * (cik == this.mg ? this.mv : this.sv); g.connect(y); y.connect(this.yk); } o.start(t); o.stop(t + u); }
+  al(k) { this.nota(hz(12 + PENTA[Math.random() * 5 | 0] + k * 5) * 1.0, .07, .22, 'triangle', null, 0, .15); }
+  at(n, k, v = 1) { const s = PENTA[n % 5] + 12 * ((n / 5 | 0) % 3); this.nota(hz(12 + s), .13 * v, .8); if (k) this.nota(hz(24 + s), .06 * v, 1.1, 'sine', null, .05); }
+  var_(v = 1) { this.nota(hz(36 + PENTA[Math.random() * 5 | 0]), .03 * v, 1.2, 'sine', null, 0, 1); }
+  dus() { this.nota(hz(7 + PENTA[Math.random() * 5 | 0]), .035, .5); }
+  dolu() { this.nota(hz(7), .1, .2, 'triangle'); this.nota(hz(5), .1, .25, 'triangle', null, .09); }
+  satin() { [0, 7, 12].forEach((n, i) => this.nota(hz(12 + n), .12, .5, 'triangle', null, i * .06)); }
+  pat() { this.nota(90, .25, .18, 'triangle'); this.nota(hz(19), .06, .4, 'sine', null, .05); }
+  gum() { this.nota(55, .5, .5, 'sine', null, 0, .6); this.nota(41, .4, .6, 'triangle'); }
+  tamam() { [0, 3, 7, 10, 12, 15, 19, 24, 27, 31].forEach((n, i) => this.nota(hz(12 + n), .13, 1.8, 'sine', null, i * .085, .9)); }
+  adim() { const c = this.c; if (!c || c.state != 'running' || this.mv <= 0) return; while (this.sonraki < c.currentTime + .5) { const z = Math.max(0, this.sonraki - c.currentTime), v = this.no % 16, a = AKOR[(this.no / 16 | 0) % 4]; if (v == 0) for (const n of a) this.pad(hz(n - 12), z, 7.6); if ([0, 3, 6, 8, 11, 14].includes(v) && Math.random() < .72) this.nota(hz(12 + a[1 + Math.random() * 4 | 0] + (Math.random() < .3 ? 12 : 0)), .055, 1.7, 'sine', this.mg, z, .8); this.sonraki += .42; this.no++; } }
+  pad(f, z, u) { const c = this.c, t = c.currentTime + z, g = c.createGain(), l = c.createBiquadFilter(); l.frequency.value = 620; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + 2.2); g.gain.linearRampToValueAtTime(0, t + u); for (const d of [-4, 4]) { const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = d; o.connect(l); o.start(t); o.stop(t + u); } const y = c.createGain(); y.gain.value = this.mv; l.connect(g); g.connect(this.mg); g.connect(y); y.connect(this.yk); }
+}
