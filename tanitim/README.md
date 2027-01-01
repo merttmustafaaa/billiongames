@@ -37,6 +37,10 @@ Oyunu kapatsan da makineler 8 saate kadar yarı hızda çalışır.
 
 ## Güncellemeler
 
+### 1.6.1 · 1 Ocak 2027: Ustalık düzeltmesi
+- Ustalık ×5 ve sonrasında fiyatlar düştü, her yeni mekân bir öncekinden biraz daha çabuk bitiyor
+- Mekânlar ekranında ustalığının ne işe yaradığı yazıyor
+
 ### 1.6 · 28 Aralık 2026: Dev tava ve günün görevleri
 - Dev tava: üç kat yanığı 45 saniyede sök, büyük ödülü al
 - Her gün üç yeni görev, üst üste geldikçe büyüyen hediye ve yedinci günün özel tabağı

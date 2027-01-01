@@ -48,7 +48,7 @@ export const PLACES = [
 ];
 if (EN) PLACES.forEach((p, i) => [p.name, p.to, p.gift, p.end] = T.places[i]);
 export const unlocked = s => Math.min(PLACES.length - 1, s.star + (s.done ? 1 : 0));
-export const costK = s => s.star < 4 ? [1, 3, 8, 20][s.star] : 20 * 2.2 ** (s.star - 3); // her taşınmada makineler pahalanır, ustalık bunu dengeler
+export const costK = s => s.star < 4 ? [1, 3, 8, 20][s.star] : 5 * (s.star + 1); // her taşınmada makineler pahalanır; dördüncüden sonra hızla aynı oranda, yani dağ her seferinde biraz daha çabuk biter
 export const found = s => s.pl.reduce((a, n) => a + (n > 0), 0);
 export const setDone = (s, v) => v < 5 && s.pl.slice(v * 6, v * 6 + (v == 4 ? 4 : 6)).every(n => n > 0);
 export const colMul = s => (1 + .03 * found(s)) * 1.25 ** [0, 1, 2, 3, 4].filter(v => setDone(s, v)).length;
